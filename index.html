@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ascent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#030305">
+  <meta name="color-scheme" content="dark">
+  <title>ASCENT</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="void-particles" aria-hidden="true"></canvas>
+  <div id="dynamic-island-companion" aria-hidden="true"></div>
+
+  <main id="app-shell">
+    <section id="dashboard-view" class="view active-view" aria-hidden="false">
+      <div class="view-inner dashboard-inner">
+        <header class="dashboard-header">
+          <div class="brand-block">
+            <h1>ascent.</h1>
+            <p>private journal</p>
+          </div>
+          <button id="learn-button" class="glass-button header-button" type="button">LEARN ICC</button>
+        </header>
+
+        <section class="metrics-grid" aria-label="Trading metrics">
+          <article class="metric-card glass-panel metric-net">
+            <span class="metric-title">NET P&amp;L</span>
+            <strong class="metric-value positive">+$111.00</strong>
+            <span class="metric-caption">AUGUST</span>
+          </article>
+
+          <article class="metric-card glass-panel metric-expectancy">
+            <span class="metric-title">TRADE EXPECTANCY</span>
+            <strong class="metric-value positive">+$111.00</strong>
+            <span class="metric-caption">PER TRADE</span>
+          </article>
+
+          <article class="metric-card glass-panel metric-factor">
+            <span class="metric-title">PROFIT FACTOR</span>
+            <strong class="metric-value">∞</strong>
+            <span class="metric-caption">GROSS W / GROSS L</span>
+          </article>
+
+          <article class="metric-card glass-panel metric-win">
+            <div class="metric-win-copy">
+              <span class="metric-title">TRADE WIN %</span>
+              <strong class="metric-value">100.0%</strong>
+            </div>
+            <div class="win-gauge" aria-label="100 percent trade win rate">
+              <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+                <circle class="gauge-track" cx="32" cy="32" r="25"></circle>
+                <circle class="gauge-progress" cx="32" cy="32" r="25"></circle>
+              </svg>
+              <span>100</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="calendar-card glass-panel" aria-labelledby="calendar-title">
+          <div class="calendar-topline">
+            <div>
+              <span class="section-eyebrow">PERFORMANCE</span>
+              <h2 id="calendar-title">August 2026</h2>
+            </div>
+            <div class="month-pnl positive">+$111</div>
+          </div>
+          <div class="weekdays" aria-hidden="true">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" aria-label="August 2026 trading calendar"></div>
+        </section>
+
+        <div class="dashboard-breathing-room" aria-hidden="true"></div>
+      </div>
+
+      <div class="sticky-trade-dock">
+        <button id="log-trade-button" class="log-trade-button glass-panel" type="button">+ LOG NEW TRADE</button>
+      </div>
+    </section>
+
+    <section id="learn-view" class="view hidden" aria-hidden="true">
+      <div class="learn-shell">
+        <header class="learn-header glass-panel">
+          <h1>ICC Mastery</h1>
+          <button id="return-button" class="glass-button return-button" type="button">← RETURN</button>
+        </header>
+
+        <div id="learn-feed" class="learn-feed" tabindex="0">
+          
+
+<article class="lesson-card intro-card" data-section="intro">
+  <h2>ICC — BEGINNER GUIDE</h2>
+  <div class="guide-copy">
+    <p class="guide-line">From “I don’t know what a candle is” to executing ICC correctly</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">ICC = Indication → Correction → Continuation</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">This guide contains only what is needed to trade ICC.</p>
+<p class="guide-line">No extra indicators, patterns, or unrelated trading concepts.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 1 — KNOW WHAT A CANDLE IS">
+  <h2>STEP 1 — KNOW WHAT A CANDLE IS</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">A candlestick shows what price did during one period of time.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">On the 1H chart:</p>
+<p class="guide-line bullet">- 1 candle = 1 hour</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">On the 15M chart:</p>
+<p class="guide-line bullet">- 1 candle = 15 minutes</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Every candle has:</p>
+<p class="guide-line bullet">- Open = where it started</p>
+<p class="guide-line bullet">- High = highest price reached</p>
+<p class="guide-line bullet">- Low = lowest price reached</p>
+<p class="guide-line bullet">- Close = where it finished</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">The thick part is the candle body.</p>
+<p class="guide-line">The thin lines above and below are the wicks.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="icc-rule-callout"><div class="icc-rule-label">ICC RULE:</div><p>Only completed candle BODY CLOSES count.</p><p>A wick through a level does not count as a break.</p></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid two"><img class="guide-image" src="./assets/guide/step-1-photo-one-buy.png" alt="ICC Step 1 reference image 1" loading="lazy" decoding="async"><img class="guide-image" src="./assets/guide/step-1-photo-two-sell.png" alt="ICC Step 1 reference image 2" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 2 — USE ONLY THE 1H AND 15M">
+  <h2>STEP 2 — USE ONLY THE 1H AND 15M</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">The 1H chart controls the strategy.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Use 1H for:</p>
+<p class="guide-line bullet">- market structure</p>
+<p class="guide-line bullet">- highs and lows</p>
+<p class="guide-line bullet">- indication</p>
+<p class="guide-line bullet">- correction</p>
+<p class="guide-line bullet">- invalidation</p>
+<p class="guide-line bullet">- no-trade zone</p>
+<p class="guide-line bullet">- stop loss</p>
+<p class="guide-line bullet">- take-profit levels</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">The 15M chart is used for ENTRY ONLY.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Do not use the 5M, 4H, or any other timeframe for this version of ICC.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Remember:</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">1H = WHAT the market is doing</p>
+<p class="guide-line">15M = WHEN to enter</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 3 — LEARN BASIC MARKET STRUCTURE">
+  <h2>STEP 3 — LEARN BASIC MARKET STRUCTURE</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Price moves by creating swing highs and swing lows.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Swing High:</p>
+<p class="guide-line">Price moves up, reaches a high, then clearly trades down away from it.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Swing Low:</p>
+<p class="guide-line">Price moves down, reaches a low, then clearly trades up away from it.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Bullish structure:</p>
+<p class="guide-line">HH → HL → HH → HL</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">HH = Higher High</p>
+<p class="guide-line">HL = Higher Low</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Bearish structure:</p>
+<p class="guide-line">LL → LH → LL → LH</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">LL = Lower Low</p>
+<p class="guide-line">LH = Lower High</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">For ICC, structure is read ONLY on the 1H chart.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid two"><img class="guide-image" src="./assets/guide/step-3-photo-one-bulliish.png" alt="ICC Step 3 reference image 1" loading="lazy" decoding="async"><img class="guide-image" src="./assets/guide/step-3-photo-two-bearish.png" alt="ICC Step 3 reference image 2" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 4 — INDICATION">
+  <h2>STEP 4 — INDICATION</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Indication is the market showing direction by closing through a previous 1H high or low.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BULLISH INDICATION:</p>
+<p class="guide-line numbered">1. Find a previous 1H HH.</p>
+<p class="guide-line numbered">2. Draw a line at the absolute TOP of its wick.</p>
+<p class="guide-line numbered">3. Wait for a completed 1H candle to CLOSE above that line.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">That body close = bullish indication.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BEARISH INDICATION:</p>
+<p class="guide-line numbered">1. Find a previous 1H LL.</p>
+<p class="guide-line numbered">2. Draw a line at the absolute BOTTOM of its wick.</p>
+<p class="guide-line numbered">3. Wait for a completed 1H candle to CLOSE below that line.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">That body close = bearish indication.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">A wick through the level does NOT count.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Do NOT enter on indication.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid two"><img class="guide-image" src="./assets/guide/step-4-photo-one-buy-ind.png" alt="ICC Step 4 reference image 1" loading="lazy" decoding="async"><img class="guide-image" src="./assets/guide/step-4-photo-one-sell-ind.png" alt="ICC Step 4 reference image 2" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 5 — CORRECTION">
+  <h2>STEP 5 — CORRECTION</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">After indication, wait for price to come back through the same level.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BULLISH CORRECTION STARTS:</p>
+<p class="guide-line">A completed 1H candle closes back BELOW the bullish indication level.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BEARISH CORRECTION STARTS:</p>
+<p class="guide-line">A completed 1H candle closes back ABOVE the bearish indication level.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">That is all correction means.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Do not add extra patterns or lower-timeframe structure.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid two"><img class="guide-image" src="./assets/guide/step-5-photo-one-buy-cor.png" alt="ICC Step 5 reference image 1" loading="lazy" decoding="async"><img class="guide-image" src="./assets/guide/step-5-photo-one-sell-cor.png" alt="ICC Step 5 reference image 2" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 6 — FIND THE ACTIVE INVALIDATION LEVEL">
+  <h2>STEP 6 — FIND THE ACTIVE INVALIDATION LEVEL</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">For a bullish setup:</p>
+<p class="guide-line">Use the newest obvious 1H swing low / HL after price clearly trades upward away from it.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Draw the invalidation line at the absolute BOTTOM of that HL’s wick.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">For a bearish setup:</p>
+<p class="guide-line">Use the newest obvious 1H swing high / LH after price clearly trades downward away from it.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Draw the invalidation line at the absolute TOP of that LH’s wick.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">If a newer obvious HL or LH forms, it replaces the old one.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BULLISH INVALIDATION:</p>
+<p class="guide-line">A completed 1H candle closes below the active HL wick low.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BEARISH INVALIDATION:</p>
+<p class="guide-line">A completed 1H candle closes above the active LH wick high.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Wicks do not invalidate anything.</p>
+<p class="guide-line">Only full 1H body closes count.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">A bullish invalidation can become bearish indication.</p>
+<p class="guide-line">A bearish invalidation can become bullish indication.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid two"><img class="guide-image" src="./assets/guide/step-6-photo-one-buy-invalid.png" alt="ICC Step 6 reference image 1" loading="lazy" decoding="async"><img class="guide-image" src="./assets/guide/step-6-photo-one-sell-invalid.png" alt="ICC Step 6 reference image 2" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 7 — BUILD THE NO-TRADE ZONE AND STOP">
+  <h2>STEP 7 — BUILD THE NO-TRADE ZONE AND STOP</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BULLISH SETUP:</p>
+<p class="guide-line">Top = indication level</p>
+<p class="guide-line">Bottom = active HL invalidation level</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BEARISH SETUP:</p>
+<p class="guide-line">Top = active LH invalidation level</p>
+<p class="guide-line">Bottom = indication level</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">The space between those two prices is the NO-TRADE ZONE.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Do not enter while price is simply trading inside it.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">STOP LOSS:</p>
+<p class="guide-line">Place the stop at the exact midpoint of the no-trade zone.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Formula:</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Midpoint = (Top + Bottom) ÷ 2; or just mark it off with a box how the photo shows.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">If the active HL/LH changes before entry:</p>
+<p class="guide-line bullet">- update the no-trade zone</p>
+<p class="guide-line bullet">- recalculate the midpoint</p>
+<p class="guide-line bullet">- update the planned stop</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid"><img class="guide-image" src="./assets/guide/step-7-photo.png" alt="ICC Step 7 reference image 1" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 8 — WAIT FOR CONTINUATION AND ENTER">
+  <h2>STEP 8 — WAIT FOR CONTINUATION AND ENTER</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">After correction starts:</p>
+<p class="guide-line">Set an alert at the original indication level.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Stay on the 1H until price comes back to that level.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">When the alert triggers:</p>
+<p class="guide-line">Switch to the 15M chart.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BULLISH ENTRY:</p>
+<p class="guide-line">Enter after the FIRST completed 15M candle closes ABOVE the bullish indication level.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">BEARISH ENTRY:</p>
+<p class="guide-line">Enter after the FIRST completed 15M candle closes BELOW the bearish indication level.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">That 15M body close = continuation + entry.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Do not enter:</p>
+<p class="guide-line bullet">- on a wick</p>
+<p class="guide-line bullet">- before the candle closes</p>
+<p class="guide-line bullet">- from the 5M</p>
+<p class="guide-line bullet">- early because price “looks like” it will cross</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid"><img class="guide-image" src="./assets/guide/step-8-photo.png" alt="ICC Step 8 reference image 1" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 9 — TAKE PROFIT AND R:R">
+  <h2>STEP 9 — TAKE PROFIT AND R:R</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">For a LONG:</p>
+<p class="guide-line">Look left on the 1H chart.</p>
+<p class="guide-line">Use one of the first two previous significant HHs above entry.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">For a SHORT:</p>
+<p class="guide-line">Look left on the 1H chart.</p>
+<p class="guide-line">Use one of the first two previous significant LLs below entry.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">The trader can choose whichever of those first two targets is preferred.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Minimum acceptable risk-to-reward:</p>
+<p class="guide-line">1:1</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">If the setup cannot give at least 1:1 to a valid target:</p>
+<p class="guide-line subhead">SKIP THE TRADE.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">If holding beyond the chosen previous high/low:</p>
+<p class="guide-line">Trailing the stop is preferred.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid"><img class="guide-image" src="./assets/guide/step-9-photo.png" alt="ICC Step 9 reference image 1" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="STEP 10 — THE FULL ICC SEQUENCE">
+  <h2>STEP 10 — THE FULL ICC SEQUENCE</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">LONG:</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line numbered">1. Find a previous 1H HH.</p>
+<p class="guide-line numbered">2. Mark the top of its wick.</p>
+<p class="guide-line numbered">3. Wait for a 1H body close above it.</p>
+<p class="guide-line equation-label">= INDICATION</p>
+<p class="guide-line numbered">4. Wait for a 1H body close back below it.</p>
+<p class="guide-line equation-label">= CORRECTION</p>
+<p class="guide-line numbered">5. Mark the newest obvious 1H HL.</p>
+<p class="guide-line numbered">6. Build the no-trade zone from HL to indication.</p>
+<p class="guide-line numbered">7. Put SL at the exact midpoint.</p>
+<p class="guide-line numbered">8. Set an alert at the indication level.</p>
+<p class="guide-line numbered">9. When price returns, switch to 15M.</p>
+<p class="guide-line numbered">10. First 15M body close above indication.</p>
+<p class="guide-line equation-label">= CONTINUATION + LONG ENTRY</p>
+<p class="guide-line numbered">11. Target one of the first two previous 1H HHs.</p>
+<p class="guide-line numbered">12. Trade must offer at least 1:1.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">SHORT:</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Invert every rule.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line numbered">1. Find a previous 1H LL.</p>
+<p class="guide-line numbered">2. Mark the bottom of its wick.</p>
+<p class="guide-line numbered">3. Wait for a 1H body close below it.</p>
+<p class="guide-line equation-label">= INDICATION</p>
+<p class="guide-line numbered">4. Wait for a 1H body close back above it.</p>
+<p class="guide-line equation-label">= CORRECTION</p>
+<p class="guide-line numbered">5. Mark the newest obvious 1H LH.</p>
+<p class="guide-line numbered">6. Build the no-trade zone from indication to LH.</p>
+<p class="guide-line numbered">7. Put SL at the exact midpoint.</p>
+<p class="guide-line numbered">8. Set an alert at the indication level.</p>
+<p class="guide-line numbered">9. When price returns, switch to 15M.</p>
+<p class="guide-line numbered">10. First 15M body close below indication.</p>
+<p class="guide-line equation-label">= CONTINUATION + SHORT ENTRY</p>
+<p class="guide-line numbered">11. Target one of the first two previous 1H LLs.</p>
+<p class="guide-line numbered">12. Trade must offer at least 1:1.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<div class="guide-image-grid"><img class="guide-image" src="./assets/guide/step-10-photo.png" alt="ICC Step 10 reference image 1" loading="lazy" decoding="async"></div>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="ICC QUICK CHECKLIST">
+  <h2>ICC QUICK CHECKLIST</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">Before taking any trade:</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line check">[ ] I am using the 1H for structure.</p>
+<p class="guide-line check">[ ] I identified a valid previous HH or LL.</p>
+<p class="guide-line check">[ ] A completed 1H body closed through its wick extreme.</p>
+<p class="guide-line check">[ ] I did NOT count a wick as indication.</p>
+<p class="guide-line check">[ ] A completed 1H candle closed back through the level.</p>
+<p class="guide-line check">[ ] Correction has started.</p>
+<p class="guide-line check">[ ] I marked the newest obvious 1H HL/LH.</p>
+<p class="guide-line check">[ ] The setup has NOT been invalidated by a 1H body close.</p>
+<p class="guide-line check">[ ] I built the no-trade zone.</p>
+<p class="guide-line check">[ ] My stop is at the exact midpoint.</p>
+<p class="guide-line check">[ ] I set an alert at the indication level.</p>
+<p class="guide-line check">[ ] I switched to 15M only after price returned.</p>
+<p class="guide-line check">[ ] A completed 15M body closed through the indication level.</p>
+<p class="guide-line check">[ ] I selected one of the first two valid 1H targets.</p>
+<p class="guide-line check">[ ] The trade offers at least 1:1 R:R.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">If every required box is checked:</p>
+<p class="guide-line subhead">VALID ICC TRADE.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line subhead">If one is missing:</p>
+<p class="guide-line subhead">WAIT OR SKIP.</p>
+<div class="guide-spacer" aria-hidden="true"></div>
+  </div>
+</article>
+
+
+<article class="lesson-card" data-section="ICC IN ONE SENTENCE">
+  <h2>ICC IN ONE SENTENCE</h2>
+  <div class="guide-copy">
+    <div class="guide-spacer" aria-hidden="true"></div>
+<p class="guide-line">Use the 1H to find a body-close break of a previous HH/LL, wait for price to close back through that level, track the newest 1H HL/LH, place the stop at the midpoint of the no-trade zone, then enter when the first 15M candle closes back through the original indication level in the indicated direction.</p>
+  </div>
+</article>
+
+          
+
+          <div class="learn-end-spacer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="trade-modal" class="modal-backdrop" aria-hidden="true">
+    <section class="trade-sheet glass-panel" role="dialog" aria-modal="true" aria-labelledby="trade-modal-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <span class="section-eyebrow">ICC JOURNAL</span>
+          <h2 id="trade-modal-title">Log New Trade</h2>
+        </div>
+        <button id="close-modal-button" class="close-button" type="button" aria-label="Close trade form">×</button>
+      </div>
+
+      <form id="trade-form" autocomplete="off">
+        <div class="form-grid two-col">
+          <label class="field">
+            <span>Direction</span>
+            <select name="direction" required>
+              <option value="Long">Long</option>
+              <option value="Short">Short</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>RR / Risk ratio</span>
+            <input name="rr" type="text" inputmode="decimal" placeholder="e.g. 2:1" required>
+          </label>
+
+          <label class="field">
+            <span>Outcome</span>
+            <select name="outcome" required>
+              <option value="Win">Win</option>
+              <option value="Loss">Loss</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Date</span>
+            <input id="trade-date" name="date" type="date" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Indication</span>
+          <textarea name="indication" rows="3" required></textarea>
+        </label>
+
+        <label class="field">
+          <span>Correction</span>
+          <textarea name="correction" rows="3" required></textarea>
+        </label>
+
+        <label class="field">
+          <span>Continuation</span>
+          <textarea name="continuation" rows="3" required></textarea>
+        </label>
+
+        <div class="form-grid two-col">
+          <label class="field">
+            <span>TP</span>
+            <textarea name="tp" rows="2" required></textarea>
+          </label>
+
+          <label class="field">
+            <span>SL</span>
+            <textarea name="sl" rows="2" required></textarea>
+          </label>
+        </div>
+
+        <button class="save-button" type="submit">SAVE</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast glass-panel" role="status" aria-live="polite">Trade saved</div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

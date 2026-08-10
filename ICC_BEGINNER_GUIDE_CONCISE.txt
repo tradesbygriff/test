@@ -1,0 +1,324 @@
+ICC — BEGINNER GUIDE
+From “I don’t know what a candle is” to executing ICC correctly
+
+ICC = Indication → Correction → Continuation
+
+This guide contains only what is needed to trade ICC.
+No extra indicators, patterns, or unrelated trading concepts.
+
+==================================================
+STEP 1 — KNOW WHAT A CANDLE IS
+==================================================
+
+A candlestick shows what price did during one period of time.
+
+On the 1H chart:
+- 1 candle = 1 hour
+
+On the 15M chart:
+- 1 candle = 15 minutes
+
+Every candle has:
+- Open = where it started
+- High = highest price reached
+- Low = lowest price reached
+- Close = where it finished
+
+The thick part is the candle body.
+The thin lines above and below are the wicks.
+
+ICC RULE:
+Only completed candle BODY CLOSES count.
+A wick through a level does not count as a break.
+
+[PICTURE'S 1 — One simple candle labeled Open, High, Low, Close, Body, Wick]
+
+==================================================
+STEP 2 — USE ONLY THE 1H AND 15M
+==================================================
+
+The 1H chart controls the strategy.
+
+Use 1H for:
+- market structure
+- highs and lows
+- indication
+- correction
+- invalidation
+- no-trade zone
+- stop loss
+- take-profit levels
+
+The 15M chart is used for ENTRY ONLY.
+
+Do not use the 5M, 4H, or any other timeframe for this version of ICC.
+
+Remember:
+
+1H = WHAT the market is doing
+15M = WHEN to enter
+
+[NO PHOTO'S]
+
+==================================================
+STEP 3 — LEARN BASIC MARKET STRUCTURE
+==================================================
+
+Price moves by creating swing highs and swing lows.
+
+Swing High:
+Price moves up, reaches a high, then clearly trades down away from it.
+
+Swing Low:
+Price moves down, reaches a low, then clearly trades up away from it.
+
+Bullish structure:
+HH → HL → HH → HL
+
+HH = Higher High
+HL = Higher Low
+
+Bearish structure:
+LL → LH → LL → LH
+
+LL = Lower Low
+LH = Lower High
+
+For ICC, structure is read ONLY on the 1H chart.
+
+[PICTURE'S 3 — One simple bullish staircase labeled HL/HH and one bearish staircase labeled LH/LL]
+
+==================================================
+STEP 4 — INDICATION
+==================================================
+
+Indication is the market showing direction by closing through a previous 1H high or low.
+
+BULLISH INDICATION:
+1. Find a previous 1H HH.
+2. Draw a line at the absolute TOP of its wick.
+3. Wait for a completed 1H candle to CLOSE above that line.
+
+That body close = bullish indication.
+
+BEARISH INDICATION:
+1. Find a previous 1H LL.
+2. Draw a line at the absolute BOTTOM of its wick.
+3. Wait for a completed 1H candle to CLOSE below that line.
+
+That body close = bearish indication.
+
+A wick through the level does NOT count.
+
+Do NOT enter on indication.
+
+[PICTURE'S 4 — Bullish and bearish examples showing wick-through = invalid and body-close = valid]
+
+==================================================
+STEP 5 — CORRECTION
+==================================================
+
+After indication, wait for price to come back through the same level.
+
+BULLISH CORRECTION STARTS:
+A completed 1H candle closes back BELOW the bullish indication level.
+
+BEARISH CORRECTION STARTS:
+A completed 1H candle closes back ABOVE the bearish indication level.
+
+That is all correction means.
+
+Do not add extra patterns or lower-timeframe structure.
+
+[PICTURE'S 5 — Indication break, then price closing back through the same level]
+
+==================================================
+STEP 6 — FIND THE ACTIVE INVALIDATION LEVEL
+==================================================
+
+For a bullish setup:
+Use the newest obvious 1H swing low / HL after price clearly trades upward away from it.
+
+Draw the invalidation line at the absolute BOTTOM of that HL’s wick.
+
+For a bearish setup:
+Use the newest obvious 1H swing high / LH after price clearly trades downward away from it.
+
+Draw the invalidation line at the absolute TOP of that LH’s wick.
+
+If a newer obvious HL or LH forms, it replaces the old one.
+
+BULLISH INVALIDATION:
+A completed 1H candle closes below the active HL wick low.
+
+BEARISH INVALIDATION:
+A completed 1H candle closes above the active LH wick high.
+
+Wicks do not invalidate anything.
+Only full 1H body closes count.
+
+A bullish invalidation can become bearish indication.
+A bearish invalidation can become bullish indication.
+
+[PICTURE'S 6 — Bullish setup with old HL, newer HL, and active invalidation line]
+
+==================================================
+STEP 7 — BUILD THE NO-TRADE ZONE AND STOP
+==================================================
+
+BULLISH SETUP:
+Top = indication level
+Bottom = active HL invalidation level
+
+BEARISH SETUP:
+Top = active LH invalidation level
+Bottom = indication level
+
+The space between those two prices is the NO-TRADE ZONE.
+
+Do not enter while price is simply trading inside it.
+
+STOP LOSS:
+Place the stop at the exact midpoint of the no-trade zone.
+
+Formula:
+
+Midpoint = (Top + Bottom) ÷ 2; or just mark it off with a box how the photo shows.
+
+If the active HL/LH changes before entry:
+- update the no-trade zone
+- recalculate the midpoint
+- update the planned stop
+
+[PICTURE 7 — No-trade zone with indication boundary, invalidation boundary, and exact midpoint labeled SL]
+
+==================================================
+STEP 8 — WAIT FOR CONTINUATION AND ENTER
+==================================================
+
+After correction starts:
+Set an alert at the original indication level.
+
+Stay on the 1H until price comes back to that level.
+
+When the alert triggers:
+Switch to the 15M chart.
+
+BULLISH ENTRY:
+Enter after the FIRST completed 15M candle closes ABOVE the bullish indication level.
+
+BEARISH ENTRY:
+Enter after the FIRST completed 15M candle closes BELOW the bearish indication level.
+
+That 15M body close = continuation + entry.
+
+Do not enter:
+- on a wick
+- before the candle closes
+- from the 5M
+- early because price “looks like” it will cross
+
+[PICTURE 8 — 15M chart showing first candle body close through the indication level labeled ENTRY]
+
+==================================================
+STEP 9 — TAKE PROFIT AND R:R
+==================================================
+
+For a LONG:
+Look left on the 1H chart.
+Use one of the first two previous significant HHs above entry.
+
+For a SHORT:
+Look left on the 1H chart.
+Use one of the first two previous significant LLs below entry.
+
+The trader can choose whichever of those first two targets is preferred.
+
+Minimum acceptable risk-to-reward:
+1:1
+
+If the setup cannot give at least 1:1 to a valid target:
+SKIP THE TRADE.
+
+If holding beyond the chosen previous high/low:
+Trailing the stop is preferred.
+
+[PICTURE 9 — Entry, midpoint stop, TP1 and TP2 at first two previous 1H highs/lows]
+
+==================================================
+STEP 10 — THE FULL ICC SEQUENCE
+==================================================
+
+LONG:
+
+1. Find a previous 1H HH.
+2. Mark the top of its wick.
+3. Wait for a 1H body close above it.
+   = INDICATION
+4. Wait for a 1H body close back below it.
+   = CORRECTION
+5. Mark the newest obvious 1H HL.
+6. Build the no-trade zone from HL to indication.
+7. Put SL at the exact midpoint.
+8. Set an alert at the indication level.
+9. When price returns, switch to 15M.
+10. First 15M body close above indication.
+    = CONTINUATION + LONG ENTRY
+11. Target one of the first two previous 1H HHs.
+12. Trade must offer at least 1:1.
+
+SHORT:
+
+Invert every rule.
+
+1. Find a previous 1H LL.
+2. Mark the bottom of its wick.
+3. Wait for a 1H body close below it.
+   = INDICATION
+4. Wait for a 1H body close back above it.
+   = CORRECTION
+5. Mark the newest obvious 1H LH.
+6. Build the no-trade zone from indication to LH.
+7. Put SL at the exact midpoint.
+8. Set an alert at the indication level.
+9. When price returns, switch to 15M.
+10. First 15M body close below indication.
+    = CONTINUATION + SHORT ENTRY
+11. Target one of the first two previous 1H LLs.
+12. Trade must offer at least 1:1.
+
+[PICTURE 10 — One complete long ICC example with Indication → Correction → Continuation → Entry → SL → TP]
+
+==================================================
+ICC QUICK CHECKLIST
+==================================================
+
+Before taking any trade:
+
+[ ] I am using the 1H for structure.
+[ ] I identified a valid previous HH or LL.
+[ ] A completed 1H body closed through its wick extreme.
+[ ] I did NOT count a wick as indication.
+[ ] A completed 1H candle closed back through the level.
+[ ] Correction has started.
+[ ] I marked the newest obvious 1H HL/LH.
+[ ] The setup has NOT been invalidated by a 1H body close.
+[ ] I built the no-trade zone.
+[ ] My stop is at the exact midpoint.
+[ ] I set an alert at the indication level.
+[ ] I switched to 15M only after price returned.
+[ ] A completed 15M body closed through the indication level.
+[ ] I selected one of the first two valid 1H targets.
+[ ] The trade offers at least 1:1 R:R.
+
+If every required box is checked:
+VALID ICC TRADE.
+
+If one is missing:
+WAIT OR SKIP.
+
+==================================================
+ICC IN ONE SENTENCE
+==================================================
+
+Use the 1H to find a body-close break of a previous HH/LL, wait for price to close back through that level, track the newest 1H HL/LH, place the stop at the midpoint of the no-trade zone, then enter when the first 15M candle closes back through the original indication level in the indicated direction.
